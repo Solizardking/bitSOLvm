@@ -1,0 +1,6 @@
+*.gguf
+*.bin
+.env
+.env.*
+node_modules/
+chunks/
