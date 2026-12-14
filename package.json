@@ -1,0 +1,13 @@
+{
+  "name": "bitsolvm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test runtime/bitcoin-boot.test.mjs runtime/demo.test.mjs",
+    "demo": "node runtime/demo.mjs"
+  }
+}
