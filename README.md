@@ -2,7 +2,7 @@
 
 **Bitcoin × Solana × Lean 4 × local AI — by CLAWD**
 
-Research preview: reconstruct a reviewed GGUF from a manifest and ordered Ord content, verify its bytes, and use a separately installed llama.cpp for local inference. Bitcoin is a proposed storage layer, not a compute engine. Solana evidence commitments and independent Lean proof checking are future integrations.
+Research preview: reconstruct a reviewed GGUF from a manifest and ordered Ord content, verify its bytes, and use a separately installed llama.cpp for local inference. A 408-byte recipe is anchored by a Bitcoin reveal; the 7B GGUF stays off-chain. Bitcoin is not a compute engine. Solana evidence commitments and independent Lean proof checking are future integrations.
 
 ## Quickstart (Node.js 22+, no npm dependencies)
 
@@ -25,6 +25,17 @@ llama-cli -m ./reassembled.gguf -p "Once upon a time" -n 24
 
 Use an isolated, low-privilege environment for untrusted model files. No downloads, fallback inference, or execution of inscription-supplied scripts are built into the loader. A digest proves byte integrity relative to a trusted pin, not model safety or authorship.
 
+## Inspect the Bitcoin mainnet recipe
+
+Open the [BitSOLvm recipe inspector](https://bitsolvm.onrender.com/#mainnet-recipe). The Render static API at [`/api/v1/mainnet-recipe.json`](https://bitsolvm.onrender.com/api/v1/mainnet-recipe.json) serves the exact 408 recipe bytes. The inspector hashes this copy and, when you click **Check live Bitcoin reveal**, fetches only the pinned transaction from mempool.space, verifies its Ord witness body, and shows the source's current confirmation status. An unavailable source is reported as unknown. This is a read-only third-party readback, not an independent Bitcoin full-node or Ordinals index verification.
+
+```sh
+node runtime/check-mainnet-recipe.mjs         # Offline: hash and decode the pinned bytes
+node runtime/check-mainnet-recipe.mjs --live  # Also verify the exact public reveal and report current status
+```
+
+No wallet, new Render service, model download, inference, or Lean proof execution is part of this path. The recipe points to the pinned Hugging Face revision of the model, its whole-file checksum, and an exact llama.cpp commit. The browser's synthetic cold boot remains a separate transport test.
+
 ## Offline chunk preparation
 
 ```sh
@@ -40,4 +51,4 @@ The packer writes local binary chunks and a manifest template with null IDs. No 
 - [Signet acceptance plan](docs/SIGNET.md).
 - Future: recursive manifests with bounded traversal, local terminal, isolated Lean kernel verification and AXIOM/HADES receipts.
 
-No model weights, private dataset, credentials, Bitcoin inscription IDs, or certified proof results are distributed here. No license for third-party weights is implied; project licensing is left to the owner.
+No model weights, private dataset, credentials, or certified proof results are distributed here. No license for third-party weights is implied; project licensing is left to the owner.
