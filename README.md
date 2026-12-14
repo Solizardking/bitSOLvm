@@ -51,4 +51,10 @@ The packer writes local binary chunks and a manifest template with null IDs. No 
 - [Signet acceptance plan](docs/SIGNET.md).
 - Future: recursive manifests with bounded traversal, local terminal, isolated Lean kernel verification and AXIOM/HADES receipts.
 
-No model weights, private dataset, credentials, or certified proof results are distributed here. No license for third-party weights is implied; project licensing is left to the owner.
+No model weights, private dataset, credentials, or certified proof results are distributed here. No license for third-party weights is implied.
+
+## Research licensing and publication policy
+
+[Proposed CLAWD Sovereign research license](LICENSE) — owner-review draft, not effective until expressly adopted by the applicable rights holder. BitSOLvm is public source-available research, not an OSI-approved open-source release under these proposed terms. Prior valid grants and GitHub platform permissions remain unaffected.
+
+See [IP and private Core boundary](IP.md), [third-party notices](NOTICE.md), [branding](TRADEMARKS.md), [security policy](SECURITY.md), and [contributing](CONTRIBUTING.md). The private Core repository is planned, not established. No production or commercial rights are implied.
