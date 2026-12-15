@@ -65,6 +65,14 @@ def instructions(t, sig):
     return static[0], signers, [(decode58(ix["data"]), [keys[i] for i in ix["accounts"]])
              for ix in msg["instructions"] if keys[ix["programIdIndex"]]==PROGRAM]
 
+def decode_payload(data):
+    # Code-In binary files may use a data URL; no other URI or encoding is followed.
+    if data.startswith("data:"):
+        head, sep, data = data.partition(",")
+        if not sep or len(head) > 1024 or not head.endswith(";base64"):
+            raise ValueError("unsupported data URL")
+    return base64.b64decode(data, validate=True)
+
 def reconstruct(url, root, expect):
     if len(decode58(root))!=64 or not re.fullmatch(r"[a-f0-9]{64}",expect):
         raise ValueError("root signature and trusted SHA256 required")
@@ -103,7 +111,7 @@ def reconstruct(url, root, expect):
         if at%80==0: print(f"Recovered {len(chunks)}/{count}",flush=True)
         if at+4<len(sigs):time.sleep(5)
     if set(chunks)!=set(range(count)):raise ValueError("missing chunks")
-    recovered=base64.b64decode("".join(chunks[i] for i in range(count)),validate=True)
+    recovered=decode_payload("".join(chunks[i] for i in range(count)))
     got=hashlib.sha256(recovered).hexdigest()
     if got!=expect:raise ValueError("artifact SHA256 mismatch")
     return recovered, {"root":root,"slot":final["slot"],"chunks":count,"bytes":len(recovered),"sha256":got}
