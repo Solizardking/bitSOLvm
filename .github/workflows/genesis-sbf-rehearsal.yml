@@ -1,0 +1,43 @@
+name: Genesis SBF rehearsal
+on:
+  push:
+    branches: ['bitsolvm/genesis-sbf-rehearsal']
+    paths: ['programs/model-registry/**', 'rehearsal/registry-sbf/**', '.github/workflows/genesis-sbf-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Agave and verify distribution bytes
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/solana-release.tar.bz2"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location --retry 2 \
+            https://github.com/anza-xyz/agave/releases/download/v4.3.2/solana-release-x86_64-unknown-linux-gnu.tar.bz2 -o "$a"
+          echo "5c9599d7fa397375df69d58e8d4f550ee45463dd6d1ecad9e5a1f053ce8e0933  $a" | sha256sum -c -
+          tar -xjf "$a" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/solana-release/bin" >> "$GITHUB_PATH"
+          rustup toolchain install 1.100.1 --profile minimal
+      - name: Build fresh SBF ELF
+        working-directory: programs/model-registry
+        run: |
+          set -euo pipefail
+          cargo-build-sbf --version
+          cargo-build-sbf --tools-version v1.57 --sbf-out-dir "$RUNNER_TEMP/bmr-elf"
+          elf="$RUNNER_TEMP/bmr-elf/bitsolvm_model_registry.so"
+          test -s "$elf"
+          digest="$(sha256sum "$elf" | cut -d' ' -f1)"
+          echo "BMR_ELF=$elf" >> "$GITHUB_ENV"
+          echo "BMR_ELF_SHA256=$digest" >> "$GITHUB_ENV"
+          printf 'Fresh ELF SHA-256: %s\n' "$digest" >> "$GITHUB_STEP_SUMMARY"
+      - name: Run local VM with the exact fresh ELF
+        working-directory: rehearsal/registry-sbf
+        run: cargo +1.100.1 test --locked --test registry -- --nocapture
