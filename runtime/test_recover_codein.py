@@ -42,6 +42,10 @@ class Recover(unittest.TestCase):
             return m.reconstruct("https://example.test",ROOT,digest or m.hashlib.sha256(b'hello').hexdigest())
     def test_out_of_order(self):
         self.assertEqual(self.run_case(fixtures())[0],b'hello')
+    def test_data_url(self):
+        self.assertEqual(m.decode_payload("data:application/octet-stream;name=test;base64,aGVsbG8="), b"hello")
+        with self.assertRaises(ValueError):
+            m.decode_payload("data:text/plain,hello")
     def test_duplicate(self):
         with self.assertRaisesRegex(ValueError,"duplicate chunk"):
             self.run_case(fixtures(0))
