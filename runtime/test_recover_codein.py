@@ -39,7 +39,7 @@ def fixtures(idx2=1, missing=False):
 class Recover(unittest.TestCase):
     def run_case(self, items, digest=None):
         with patch.object(m,"rpc",side_effect=items):
-            return m.reconstruct("https://example.test",ROOT,digest or m.hashlib.sha256(b'hello').hexdigest())
+            return m.reconstruct("https://api.mainnet-beta.solana.com",ROOT,digest or m.hashlib.sha256(b'hello').hexdigest())
     def test_out_of_order(self):
         self.assertEqual(self.run_case(fixtures())[0],b'hello')
     def test_data_url(self):
