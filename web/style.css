@@ -7,3 +7,24 @@
 .recipe summary,.terminal-body>.note a{color:#14f195;cursor:pointer}
 .recipe details pre{min-height:0}
 @media(max-width:560px){.recipe-pins{grid-template-columns:minmax(0,1fr);gap:4px}.recipe-pins dd{margin-bottom:10px}}
+
+/* LEAN Recovery Studio: void, graphite, semantic chips and proof-first labels. */
+:root{--void:#050507;--graphite:#12151b;--frame:#252831;--mint:#14f195;--violet:#9945ff;--lilac:#c9a6ff}
+body{background:radial-gradient(ellipse at 87% 0,#1c112c 0,transparent 40%),var(--void)}
+header,.terminal-head{background:#0b0b12;border-color:var(--frame)}
+.terminal,.cards article{background:var(--graphite);border-color:var(--frame);border-radius:12px}
+.primary{background:linear-gradient(100deg,#c9a6ff,var(--mint));border-color:transparent;color:var(--void)}
+.state-preview{color:var(--lilac);border-color:#7951a8;background:#231733;border-radius:4px}
+.code-in{margin-top:30px}
+.code-in h2{margin:8px 0 12px}
+.recovery-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:24px}
+.recovery-card{min-width:0;padding:clamp(14px,3vw,24px);background:#0b0b12;border:1px solid var(--frame);border-radius:10px}
+.recovery-card h3{margin:4px 0 16px;font-size:24px}
+.lab-step{color:var(--lilac);font:600 11px/1.55 ui-monospace,monospace;letter-spacing:.09em;margin:0}
+.recovery-card label{display:block;margin-bottom:8px}
+.recovery-card input{width:100%;min-height:44px;padding:8px;color:inherit;background:var(--graphite);border:1px solid #454853;border-radius:8px}
+.recovery-card input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.recovery-card .button,.recovery-card button{min-height:44px}
+#code-in-result[data-state=pass]{color:var(--mint)}
+#code-in-result[data-state=fail]{color:#ff8a94}
+@media(max-width:700px){.recovery-grid{grid-template-columns:minmax(0,1fr)}}

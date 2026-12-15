@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>BitSOLvm | CLAWD research</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
-<body><header><a class="wordmark" href="./">Bit<span>SOL</span>vm <small>BY CLAWD</small></a><nav aria-label="Main"><a href="#terminal">Terminal</a><a href="#mainnet-recipe">Bitcoin recipe</a><a href="#architecture">Architecture</a><a href="https://github.com/Solizardking/bitSOLvm">GitHub ↗</a></nav><span class="status">RESEARCH PREVIEW</span></header>
-<main><section class="hero"><div class="intro"><p class="eyebrow">₿ BITCOIN × SOLANA × LEAN 4</p><h1>Inscribed.<br><span class="gradient">Reconstructed.</span><br>Verified.</h1><p>Verify the 408-byte Bitcoin recipe for the Lean Prover 7B. The recipe pins the exact model and runtime; the weights stay on Hugging Face.</p><div class="actions"><a class="button primary" href="#mainnet-recipe">Inspect Bitcoin recipe</a><a class="button" href="https://github.com/Solizardking/bitSOLvm">Read the source</a></div><p class="note">Read-only Bitcoin evidence · No hosted inference or proof execution.</p></div><figure class="mascot"><img src="cup.svg" alt="BitSOLvm branded double cup, purple liquid, and a Bitcoin coin" width="420" height="440"><figcaption>DOUBLE CUP · INSCRIBE / PROVE</figcaption></figure></section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>BitSOLvm | CLAWD research</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script><script type="module" src="code-in-ui.mjs"></script></head>
+<body><header><a class="wordmark" href="./">Bit<span>SOL</span>vm <small>BY CLAWD</small></a><nav aria-label="Main"><a href="#terminal">Terminal</a><a href="#mainnet-recipe">Bitcoin recipe</a><a href="#code-in">Solana Code-In</a><a href="#architecture">Architecture</a><a href="https://github.com/Solizardking/bitSOLvm">GitHub ↗</a></nav><span class="status">RESEARCH PREVIEW</span></header>
+<main><section class="hero"><div class="intro"><p class="eyebrow">₿ BITCOIN × SOLANA × LEAN 4</p><h1>Inscribed.<br><span class="gradient">Reconstructed.</span><br>Verified.</h1><p>Verify the 408-byte Bitcoin recipe for the Lean Prover 7B. The recipe pins the exact model and runtime; the weights stay on Hugging Face.</p><div class="actions"><a class="button primary" href="#mainnet-recipe">Inspect Bitcoin recipe</a><a class="button" href="#code-in">Explore Solana readback</a></div><p class="note">Read-only Bitcoin and Solana evidence · No hosted inference or proof execution.</p></div><figure class="mascot"><img src="cup.svg" alt="BitSOLvm branded double cup, purple liquid, and a Bitcoin coin" width="420" height="440"><figcaption>DOUBLE CUP · INSCRIBE / PROVE</figcaption></figure></section>
 <section id="terminal" class="terminal"><div class="terminal-head"><span><i></i> BitSOLvm / cold boot</span><span class="status">SYNTHETIC FIXTURE</span></div><div class="terminal-body"><p>Run a real browser-side SHA-256 check over four deterministic, synthetic GGUF-shaped chunks. This is not an AI model or a blockchain retrieval.</p><div class="meters" aria-label="Transport stages"><span>01 / Prepare</span><span>02 / Hash chunks</span><span>03 / Reassemble</span><span>04 / Verify</span></div><progress id="progress" max="4" value="0" aria-label="Verified chunks"></progress><pre id="log" role="log" aria-live="polite">bitsolvm@local:~$ ready
 No model loaded. No external requests.</pre><div class="actions"><button id="boot" class="primary">Run cold boot</button><button id="reset" type="button">Reset</button><button id="copy" type="button" disabled>Copy receipt</button></div><p id="result" role="status" class="note">Awaiting local rehearsal.</p><p class="note">Looking for the real reveal? <a href="#mainnet-recipe">Open the Bitcoin recipe ↓</a></p></div></section>
 <section id="mainnet-recipe" class="terminal recipe"><div class="terminal-head"><span><i></i> BitSOLvm / recipe inspector</span><span class="status">BITCOIN MAINNET</span></div><div class="terminal-body">
@@ -21,5 +21,28 @@ No model loaded. No external requests.</pre><div class="actions"><button id="boo
 <a class="button" rel="noreferrer" href="https://huggingface.co/SolanaOS/lean-prover-7b-GGUF/blob/1aa5f96d150e5d4aaa4cea633fe8bb79a14c1526/prover-q4_k_m.gguf">Pinned model on Hugging Face ↗</a>
 </div>
 <details><summary>Show verified model and runtime recipe</summary><pre id="recipe-json">No verified recipe to display yet.</pre></details>
+</div></section>
+<section id="code-in" class="terminal code-in" aria-labelledby="code-in-title">
+<div class="terminal-head"><span>BitSOLvm / recovery studio</span><span class="status state-preview">SOLANA MAINNET · RESEARCH</span></div>
+<div class="terminal-body">
+<p class="eyebrow">TRANSACTION HISTORY / BYTE INTEGRITY</p>
+<h2 id="code-in-title">Recover the bytes. Check the hash.</h2>
+<p>Read a bounded Code-In session with the CLI, then check the recovered file here. The browser never uploads it or requests it from a gateway.</p>
+<div class="recovery-grid">
+<article class="recovery-card">
+<p class="lab-step">01 / RECOVERY</p>
+<h3>Tokenizer pilot</h3>
+<dl class="recipe-pins"><dt>File</dt><dd>vocab.json</dd><dt>Size</dt><dd>1,059,962 bytes</dd><dt>Session</dt><dd>393 chunks</dd><dt>SHA-256</dt><dd><code>e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349</code></dd></dl>
+<p class="note">A 2,658-byte prefix matched. Full RPC recovery remains unverified. This sample is a tokenizer, not model weights.</p>
+<div class="actions"><a class="button" href="https://github.com/Solizardking/bitSOLvm/blob/main/docs/SOLANA-CODE-IN.md">Read CLI guide ↗</a><a class="button" href="https://explorer.solana.com/tx/29pN9wNnhhXDnpr6qUtzwZxHd7zKwgsewzsiwN76xxayYeTaCArtK3YS8KCRnWLxZizCEs66i6XgSr3XU858r39Q">Finalized root ↗</a></div>
+</article>
+<article class="recovery-card">
+<p class="lab-step">02 / LOCAL VERIFICATION</p>
+<h3>Check your file</h3>
+<form id="code-in-form"><label for="code-in-file">Choose a tokenizer file</label><input type="file" id="code-in-file" required>
+<div class="actions"><button class="primary" type="submit">Check SHA-256</button></div></form>
+<p class="note" id="code-in-result" role="status" data-state="ready">Awaiting a local file. A hash match doesn’t prove where the file came from.</p>
+</article>
+</div>
 </div></section>
 <section id="architecture"><p class="eyebrow">SYSTEM / TRUST BOUNDARIES</p><h2>One runtime. Separate evidence.</h2><div class="cards"><article><b>01</b><h3>Bitcoin storage</h3><p>A read-only mainnet recipe and a separate chunk-transport experiment.</p><span>Weights off-chain</span></article><article><b>02</b><h3>BitSOLvm loader</h3><p>Bounded reconstruction and SHA-256 checks.</p><span>Runtime implemented</span></article><article><b>03</b><h3>Local inference</h3><p>Separately installed llama.cpp, no hosted fallback.</p><span>Prior local rehearsal</span></article><article><b>04</b><h3>Lean / AXIOM</h3><p>Isolated proof checks and evidence receipts.</p><span>Integration planned</span></article></div></section></main><footer>BitSOLvm by CLAWD · Research preview · Read-only · No wallet, signing, hosted inference or proof execution.<br><a href="https://github.com/Solizardking/bitSOLvm">Public repository</a></footer></body></html>
