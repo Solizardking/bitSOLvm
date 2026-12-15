@@ -95,8 +95,9 @@ def reconstruct(url, root, expect):
     if len(set(sigs))!=len(sigs): raise ValueError("duplicate history entries")
     print(f"Finalized slot {final['slot']}, {count} chunks, {len(sigs)} history entries",flush=True)
     chunks={}
-    for at in range(0,len(sigs),4):
-        part=sigs[at:at+4]
+    batch_size = 4 if url == "https://api.mainnet-beta.solana.com" else 1
+    for at in range(0,len(sigs),batch_size):
+        part=sigs[at:at+batch_size]
         for sig,t in zip(part,rpc(url,[request_tx(s) for s in part]),strict=True):
             if t is None: raise ValueError("missing transaction history")
             _,auth,ix=instructions(t,sig)
@@ -109,7 +110,7 @@ def reconstruct(url, root, expect):
                     raise ValueError("invalid or duplicate chunk")
                 chunks[idx]=code
         if at%80==0: print(f"Recovered {len(chunks)}/{count}",flush=True)
-        if at+4<len(sigs):time.sleep(5)
+        if at+batch_size<len(sigs): time.sleep(5 if batch_size > 1 else 1)
     if set(chunks)!=set(range(count)):raise ValueError("missing chunks")
     recovered=decode_payload("".join(chunks[i] for i in range(count)))
     got=hashlib.sha256(recovered).hexdigest()
