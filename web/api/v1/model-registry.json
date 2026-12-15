@@ -1,0 +1,51 @@
+{
+  "schema": "bitsolvm/model-registry-preview/v1",
+  "sourceEvidence": "published artifact metadata; weights not rehashed",
+  "solanaEvidence": "not registered",
+  "models": [
+    {
+      "id": "lean-prover-7b",
+      "label": "Lean Prover 7B",
+      "modelId": null,
+      "identity": "recipe commitment",
+      "source": {
+        "repo": "SolanaOS/lean-prover-7b-GGUF",
+        "revision": "1aa5f96d150e5d4aaa4cea633fe8bb79a14c1526",
+        "file": "prover-q4_k_m.gguf",
+        "bytes": 4223361792,
+        "sha256": "99f71158acc10aa5ada8b6fd66773a93703c901d9fdda92436ec9e20c3bda7ba"
+      },
+      "bitcoin": {
+        "inscriptionId": "2f3ce199b5c8e2f997cd77d8a28774d7c05fcaadaa9ebb1ce7653ccd68cc0fadi0",
+        "recordKind": "recipe",
+        "payloadPath": "mainnet-recipe.json",
+        "payloadSha256": "30d27aa99db059facb40e7f91e01b2ec7db3b1a97302c080a8b3380cf1a428de"
+      },
+      "solana": null
+    },
+    {
+      "id": "hauhau-qwen36",
+      "label": "HauHau Qwen3.6",
+      "modelId": "6c6b8fa6ab3f393c7dcc34f74d29c2398fc9a385297054616e4df0fbff2ee03f",
+      "identity": "model ID claimed in Bitcoin payload",
+      "source": {
+        "repo": "ordlibrary/hauhau-qwen36-uncensored",
+        "revision": "593c86de840fa060ee5cb33b85cac082c2d73d69",
+        "file": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf",
+        "bytes": 11659235456,
+        "sha256": "ba3a1d47a604f17ef74d913f9a9d9a2b456acc6925e7b168bfa2e6527246011c"
+      },
+      "bitcoin": {
+        "inscriptionId": "ac72badc9852b16f51f29e8025153962306882c5e8345ba26cd6aac7ef83aa44i0",
+        "commitTxid": "1258a88d4059832e4f75173e41a400b389edf4012d519fc04cbe0eedb9125768",
+        "revealTxid": "ac72badc9852b16f51f29e8025153962306882c5e8345ba26cd6aac7ef83aa44",
+        "recordKind": "untagged model ID claim",
+        "metaprotocolTag": null,
+        "contentType": "text/plain;charset=utf-8",
+        "payloadPath": "hauhau-bitcoin-payload.json",
+        "payloadSha256": "c37bedd136cb72896c68c2b3ffce5a02b4db504f13a6152a232a7a2a70a0509e"
+      },
+      "solana": null
+    }
+  ]
+}
