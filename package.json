@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test runtime/bitcoin-boot.test.mjs runtime/demo.test.mjs runtime/registry-genesis-layout.test.mjs",
+    "test": "node --test runtime/bitcoin-boot.test.mjs runtime/demo.test.mjs runtime/registry-genesis-layout.test.mjs runtime/registry-client.test.mjs",
     "demo": "node runtime/demo.mjs"
   }
 }
