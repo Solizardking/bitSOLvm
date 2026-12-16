@@ -7,13 +7,16 @@
 <section id="bitmap" aria-labelledby="bitmap-title">
 <p class="kicker">BITCOIN / BITMAP</p>
 <h2 id="bitmap-title">Inspect a Bitmap reference</h2>
-<p>Districts refer to Bitcoin blocks; parcels refer to a transaction’s position within a block. This tool checks the format, not the claim, inscription, or owner.</p>
+<p>Districts refer to Bitcoin blocks; parcels refer to a transaction’s position within a block. Format checks run locally. District claim and owner lookup is optional and uses public indexers.</p>
 <form id="bitmap-lookup">
 <label for="bitmap-reference">District or parcel</label><br>
 <input id="bitmap-reference" name="bitmap" type="text" placeholder="404.bitmap or 0.404.bitmap" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" required>
 <button type="submit">Inspect Bitmap</button>
 </form>
 <p id="bitmap-result" role="status"></p>
+<p><button type="button" id="bitmap-check-claim" hidden>Check indexed district claim</button></p>
+<p id="bitmap-claim-result" role="status"></p>
+<p><a id="bitmap-inscription" target="_blank" rel="noopener noreferrer" hidden>Open indexed Ordinals inscription</a></p>
 <p><a id="bitmap-block" target="_blank" rel="noopener noreferrer" hidden>Open Bitcoin block on mempool.space</a></p>
 </section>
 </main><script type="module" src="./ui.mjs"></script><script type="module" src="./bitmap-ui.mjs"></script></html>

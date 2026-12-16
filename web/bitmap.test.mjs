@@ -31,6 +31,7 @@ test('inspector renders district and parcel, then clears an invalid result', asy
   });
   const form = node(), input = node(), status = node(), link = node();
   const nodes = {
+    '#bitmap-check-claim':node(), '#bitmap-claim-result':node(), '#bitmap-inscription':node(),
     '#bitmap-lookup':form, '#bitmap-reference':input, '#bitmap-result':status, '#bitmap-block':link,
   };
   globalThis.document = {querySelector: key => nodes[key]};
