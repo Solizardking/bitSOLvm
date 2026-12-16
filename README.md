@@ -58,3 +58,5 @@ No model weights, private dataset, credentials, or certified proof results are d
 [Proposed CLAWD Sovereign research license](LICENSE) — owner-review draft, not effective until expressly adopted by the applicable rights holder. BitSOLvm is public source-available research, not an OSI-approved open-source release under these proposed terms. Prior valid grants and GitHub platform permissions remain unaffected.
 
 See [IP and private Core boundary](IP.md), [third-party notices](NOTICE.md), [branding](TRADEMARKS.md), [security policy](SECURITY.md), and [contributing](CONTRIBUTING.md). The private Core repository is planned, not established. No production or commercial rights are implied.
+
+Bitmap references: see [read-only inspector and boundaries](docs/BITMAP.md).
