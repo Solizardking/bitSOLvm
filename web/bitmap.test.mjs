@@ -32,7 +32,18 @@ test('inspector renders district and parcel, then clears an invalid result', asy
   const form = node(), input = node(), status = node(), link = node();
   const nodes = {
     '#bitmap-check-claim':node(), '#bitmap-claim-result':node(), '#bitmap-inscription':node(),
+    '#bitmap-check-position':node(), '#bitmap-position-result':node(), '#bitmap-transaction':node(),
     '#bitmap-lookup':form, '#bitmap-reference':input, '#bitmap-result':status, '#bitmap-block':link,
+  };
+  const savedFetch = globalThis.fetch;
+  const h = 'ab'.repeat(32), tx = '34'.repeat(32);
+  globalThis.fetch = async url => {
+    const path = new URL(url).pathname;
+    if (path === '/api/block-height/404') return new Response(h);
+    if (path === '/api/block/'+h) return Response.json({id:h,height:404,tx_count:1,merkle_root:tx});
+    if (path === '/api/block/'+h+'/txid/0') return new Response(tx);
+    if (path === '/api/tx/'+tx+'/merkle-proof') return Response.json({block_height:404,pos:0,merkle:[]});
+    throw Error('Unexpected route');
   };
   globalThis.document = {querySelector: key => nodes[key]};
   try {
@@ -49,12 +60,23 @@ test('inspector renders district and parcel, then clears an invalid result', asy
     input.value = '0.404.bitmap';
     submit();
     assert.match(status.textContent, /Parcel .* transaction index 0/);
+    assert.ok(nodes['#bitmap-check-claim'].hidden);
+    assert.equal(nodes['#bitmap-check-position'].hidden,false);
+    await nodes['#bitmap-check-position'].listeners.click();
+    assert.match(nodes['#bitmap-position-result'].textContent, /matches the Merkle root/);
+    assert.equal(nodes['#bitmap-transaction'].href,'https://mempool.space/tx/'+tx);
+    assert.equal(link.href,'https://mempool.space/block/'+h);
+    const pending = nodes['#bitmap-check-position'].listeners.click();
     input.value = '0404.bitmap';
     submit();
+    await pending;
     assert.match(status.textContent, /canonical reference/);
+    assert.ok(nodes['#bitmap-transaction'].hidden);
+    assert.equal(nodes['#bitmap-position-result'].textContent,'');
     assert.ok(link.hidden);
     assert.equal(link.href, undefined);
   } finally {
+    globalThis.fetch = savedFetch;
     delete globalThis.document;
   }
 });
