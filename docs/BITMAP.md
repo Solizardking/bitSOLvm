@@ -24,4 +24,20 @@ The reader checks the exact inscription body against the
 and displays any address returned for that inscription's location. It does not
 independently establish firstness, ownership, or source freshness. The timestamp
 is the time of the read, not a verified index tip. Missing, mismatched, or
-unreachable results never imply an unclaimed district. Parcels remain syntax-only.
+unreachable results never imply an unclaimed district. The TRAC check remains district-only.
+
+## Bitcoin position evidence
+
+Select **Check Bitcoin position** after entering a district or parcel. BitSOLvm
+asks [mempool.space](https://mempool.space/docs/api/rest) for the block hash and
+transaction count at the stated height. For a parcel it then looks up that
+zero-based transaction index and recomputes the Bitcoin Merkle path using
+double SHA-256. The proof must match the reported height, index and root. A
+parcel outside the reported transaction count is shown separately from an
+outage or unusable proof.
+
+This check is independent of TRAC availability, not independent of the Bitcoin
+data source: the Bitcoin header chain and proof of work are not independently
+validated. It proves no inscription content, first valid claim, parentage,
+custody or ownership. The matching transaction may contain no Bitmap
+inscription at all. No sign-in, wallet, writes or new infrastructure required.
