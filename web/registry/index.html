@@ -3,4 +3,17 @@
 *{box-sizing:border-box}body{color:#eeeaf5;background:#08070e;font:16px system-ui;margin:auto;padding:48px 22px;max-width:900px}h1{font-size:clamp(35px,7vw,70px);line-height:1;margin:22px 0}h2{margin-top:3px}a{color:#dcbaff}.kicker{color:#14f195;letter-spacing:.14em}article{background:#151020;border:1px solid #463061;padding:20px;margin:16px 0;border-radius:12px}label,input,button{font:inherit}input,button{background:#171220;color:#fff;border:1px solid #a869ed;border-radius:5px;padding:9px;margin:6px 0}input{width:100%;max-width:420px}button{cursor:pointer}p,code{overflow-wrap:anywhere}small{color:#d1c6dc}
 </style>
 <main><a href="../">← BitSOLvm</a><p class="kicker">CROSS-CHAIN GENESIS / READ-ONLY</p><h1>Model Registry</h1><p>Two Bitcoin records, with different evidence. Neither is a Solana registration or a proof about the weights.</p>
-<label for="search">Find by model, ID, or repository</label><br><input id="search" type="search"><div id="models" aria-live="polite"></div><p><a href="../api/v1/model-registry.json">Download the public JSON catalog</a></p></main><script type="module" src="./ui.mjs"></script></html>
+<label for="search">Find by model, ID, or repository</label><br><input id="search" type="search"><div id="models" aria-live="polite"></div><p><a href="../api/v1/model-registry.json">Download the public JSON catalog</a></p>
+<section id="bitmap" aria-labelledby="bitmap-title">
+<p class="kicker">BITCOIN / BITMAP</p>
+<h2 id="bitmap-title">Inspect a Bitmap reference</h2>
+<p>Districts refer to Bitcoin blocks; parcels refer to a transaction’s position within a block. This tool checks the format, not the claim, inscription, or owner.</p>
+<form id="bitmap-lookup">
+<label for="bitmap-reference">District or parcel</label><br>
+<input id="bitmap-reference" name="bitmap" type="text" placeholder="404.bitmap or 0.404.bitmap" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button type="submit">Inspect Bitmap</button>
+</form>
+<p id="bitmap-result" role="status"></p>
+<p><a id="bitmap-block" target="_blank" rel="noopener noreferrer" hidden>Open Bitcoin block on mempool.space</a></p>
+</section>
+</main><script type="module" src="./ui.mjs"></script><script type="module" src="./bitmap-ui.mjs"></script></html>
