@@ -49,7 +49,8 @@ The packer writes local binary chunks and a manifest template with null IDs. No 
 - [Originating pShip PR #155](https://github.com/Solizardking/pShip/pull/155), source snapshot eb6a2a8d3ea7958a67383082cb54ddcdbadbfb82.
 - [Prior transport rehearsal](docs/transport-rehearsal.md): historical result, not independently reproduced by this repository's CI.
 - [Signet acceptance plan](docs/SIGNET.md).
-- Future: recursive manifests with bounded traversal, local terminal, isolated Lean kernel verification and AXIOM/HADES receipts.
+- Recursive manifests with bounded traversal: implemented, see [docs](docs/RECURSIVE-MANIFESTS.md).
+- Future: local terminal, isolated Lean kernel verification and AXIOM/HADES receipts.
 
 No model weights, private dataset, credentials, or certified proof results are distributed here. No license for third-party weights is implied.
 
