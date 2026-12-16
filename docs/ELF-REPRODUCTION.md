@@ -24,3 +24,9 @@ and make CI compare the result to the pinned digest rather than only printing it
 LiteSVM replay with this exact ELF (CI already reports it; not re-run here), Lean 4.36.0 replay of `formal/ModelRegistry.lean`, reading the
 program source for account-check review, and an independent builder. `cargo-build-sbf` also writes a throwaway program keypair next to the
 ELF; that file is a build side effect, is not a deployment key, and must never be reused or published.
+
+## Update: lockfile committed, CI compares to the pinned digest
+`programs/model-registry/Cargo.lock` (SHA-256 `014d239125a6bb0ca0a3eae7ee3958779bd110b49a6fd99e29bc2922246bff89`) is now committed; a fresh resolution on a later day gave the same file and the
+same ELF digest. CI now fails if the lockfile is missing or changed by the build, and fails if the built ELF differs from the pinned `5cdb6396...`.
+Note: `cargo-build-sbf ... -- --locked` did **not** fail when the lockfile was removed (the build regenerated it), so it is not relied on. This is still a single-builder result,
+not the independent reproduction the runbook requires.

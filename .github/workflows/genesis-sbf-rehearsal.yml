@@ -3,6 +3,8 @@ on:
   push:
     branches: ['bitsolvm/genesis-sbf-rehearsal']
     paths: ['programs/model-registry/**', 'rehearsal/registry-sbf/**', '.github/workflows/genesis-sbf-rehearsal.yml']
+  pull_request:
+    paths: ['programs/model-registry/**', 'rehearsal/registry-sbf/**', '.github/workflows/genesis-sbf-rehearsal.yml']
 permissions:
   contents: read
 jobs:
@@ -30,11 +32,18 @@ jobs:
         working-directory: programs/model-registry
         run: |
           set -euo pipefail
+          # cargo-build-sbf does not enforce cargo's --locked here (verified: a build with the lockfile deleted still succeeded),
+          # so require the committed lockfile and fail if the build changes it.
+          test -f Cargo.lock
           cargo-build-sbf --version
           cargo-build-sbf --tools-version v1.57 --sbf-out-dir "$RUNNER_TEMP/bmr-elf"
           elf="$RUNNER_TEMP/bmr-elf/bitsolvm_model_registry.so"
           test -s "$elf"
           digest="$(sha256sum "$elf" | cut -d' ' -f1)"
+          git diff --exit-code -- Cargo.lock
+          # Pinned candidate digest (see docs/ELF-REPRODUCTION.md). A source, lockfile or toolchain change must update this on purpose.
+          pinned=5cdb6396d233e7731dd329f347338961c2a885ee21e510fe422e7c451599e293
+          if [ "$digest" != "$pinned" ]; then echo "::error::ELF digest $digest does not match pinned $pinned"; exit 1; fi
           echo "BMR_ELF=$elf" >> "$GITHUB_ENV"
           echo "BMR_ELF_SHA256=$digest" >> "$GITHUB_ENV"
           printf 'Fresh ELF SHA-256: %s\n' "$digest" >> "$GITHUB_STEP_SUMMARY"
