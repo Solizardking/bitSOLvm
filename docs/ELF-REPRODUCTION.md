@@ -30,3 +30,9 @@ ELF; that file is a build side effect, is not a deployment key, and must never b
 same ELF digest. CI now fails if the lockfile is missing or changed by the build, and fails if the built ELF differs from the pinned `5cdb6396...`.
 Note: `cargo-build-sbf ... -- --locked` did **not** fail when the lockfile was removed (the build regenerated it), so it is not relied on. This is still a single-builder result,
 not the independent reproduction the runbook requires.
+
+## Run it yourself
+`scripts/reproduce-elf.sh [WORKDIR]` (Linux x86_64) downloads the pinned Agave release, checks its SHA-256, builds the program from a copy of your checkout, refuses to run without
+`Cargo.lock`, fails if the build changes the lockfile, and compares the ELF to the pinned digest (`MATCH` or `MISMATCH`). It deploys, signs and sends nothing, and deletes the throwaway
+program keypair that `cargo-build-sbf` writes. Set `AGAVE_TARBALL=/path/to/release.tar.bz2` to reuse a download. A source change of one byte produces `MISMATCH`.
+A match from your own machine is the independent reproduction the runbook asks for only if you are not the party that wrote the tooling.
