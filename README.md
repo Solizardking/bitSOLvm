@@ -50,7 +50,8 @@ The packer writes local binary chunks and a manifest template with null IDs. No 
 - [Prior transport rehearsal](docs/transport-rehearsal.md): historical result, not independently reproduced by this repository's CI.
 - [Signet acceptance plan](docs/SIGNET.md).
 - Recursive manifests with bounded traversal: implemented, see [docs](docs/RECURSIVE-MANIFESTS.md).
-- Future: local terminal, isolated Lean kernel verification and AXIOM/HADES receipts.
+- Local terminal (offline, read-only, sandboxed): implemented, see [docs](docs/LOCAL-TERMINAL.md).
+- Future: isolated Lean kernel verification and AXIOM/HADES receipts.
 
 No model weights, private dataset, credentials, or certified proof results are distributed here. No license for third-party weights is implied.
 
