@@ -20,10 +20,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          test: false
-          build: false
+      # No Lake project exists in this repo (the subject is a standalone
+      # file checked with `lean` directly), so lean-action — which
+      # requires a lakefile — cannot be used. Install elan and select
+      # exactly the toolchain pinned in lean-toolchain. The installer is
+      # an upstream mutable reference; see docs/LEAN-KERNEL-GATE.md.
+      - name: Install elan with the pinned toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Confirm the pinned toolchain
         run: |
           lean --version
