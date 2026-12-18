@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>BitSOLvm | CLAWD research</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script><script type="module" src="code-in-ui.mjs"></script></head>
-<body><header><a class="wordmark" href="./">Bit<span>SOL</span>vm <small>BY CLAWD</small></a><nav aria-label="Main"><a href="#terminal">Terminal</a><a href="#mainnet-recipe">Bitcoin recipe</a><a href="#code-in">Solana Code-In</a><a href="#architecture">Architecture</a><a href="https://github.com/Solizardking/bitSOLvm">GitHub ↗</a></nav><span class="status">RESEARCH PREVIEW</span></header>
+<body><header><a class="wordmark" href="./">Bit<span>SOL</span>vm <small>BY CLAWD</small></a><nav aria-label="Main"><a href="#terminal">Terminal</a><a href="#mainnet-recipe">Bitcoin recipe</a><a href="#distribution">Distribution</a><a href="#code-in">Solana Code-In</a><a href="#architecture">Architecture</a><a href="https://github.com/Solizardking/bitSOLvm">GitHub ↗</a></nav><span class="status">RESEARCH PREVIEW</span></header>
 <main><section class="hero"><div class="intro"><p class="eyebrow">₿ BITCOIN × SOLANA × LEAN 4</p><h1>Inscribed.<br><span class="gradient">Reconstructed.</span><br>Verified.</h1><p>Verify the 408-byte Bitcoin recipe for the Lean Prover 7B. The recipe pins the exact model and runtime; the weights stay on Hugging Face.</p><div class="actions"><a class="button primary" href="#mainnet-recipe">Inspect Bitcoin recipe</a><a class="button" href="#code-in">Explore Solana readback</a></div><p class="note">Read-only Bitcoin and Solana evidence · No hosted inference or proof execution.</p></div><figure class="mascot"><img src="cup.svg" alt="BitSOLvm branded double cup, purple liquid, and a Bitcoin coin" width="420" height="440"><figcaption>DOUBLE CUP · INSCRIBE / PROVE</figcaption></figure></section>
 <section id="terminal" class="terminal"><div class="terminal-head"><span><i></i> BitSOLvm / cold boot</span><span class="status">SYNTHETIC FIXTURE</span></div><div class="terminal-body"><p>Run a real browser-side SHA-256 check over four deterministic, synthetic GGUF-shaped chunks. This is not an AI model or a blockchain retrieval.</p><div class="meters" aria-label="Transport stages"><span>01 / Prepare</span><span>02 / Hash chunks</span><span>03 / Reassemble</span><span>04 / Verify</span></div><progress id="progress" max="4" value="0" aria-label="Verified chunks"></progress><pre id="log" role="log" aria-live="polite">bitsolvm@local:~$ ready
 No model loaded. No external requests.</pre><div class="actions"><button id="boot" class="primary">Run cold boot</button><button id="reset" type="button">Reset</button><button id="copy" type="button" disabled>Copy receipt</button></div><p id="result" role="status" class="note">Awaiting local rehearsal.</p><p class="note">Looking for the real reveal? <a href="#mainnet-recipe">Open the Bitcoin recipe ↓</a></p></div></section>
@@ -10,6 +10,7 @@ No model loaded. No external requests.</pre><div class="actions"><button id="boo
 <dl class="recipe-pins"><dt>Inscription ID</dt><dd><code id="inscription-id">2f3ce199b5c8e2f997cd77d8a28774d7c05fcaadaa9ebb1ce7653ccd68cc0fadi0</code></dd>
 <dt>Recipe SHA-256</dt><dd><code id="recipe-sha">30d27aa99db059facb40e7f91e01b2ec7db3b1a97302c080a8b3380cf1a428de</code></dd>
 <dt>Model</dt><dd>SolanaOS/lean-prover-7b-GGUF · prover-q4_k_m.gguf · 4.22 GB off-chain</dd>
+<dt>Torrent</dt><dd><code>fa98ff5b2550569881e68264f41dd3bf5678fa9f</code> · hybrid v1+v2 infohash · <a href="#distribution">the same bytes in the magnets catalog ↓</a></dd>
 <dt>Runtime pin</dt><dd>llama.cpp b13000</dd></dl>
 <p id="recipe-result" role="status" class="note">Waiting to verify the pinned recipe copy.</p>
 <p id="reveal-result" role="status" class="note">Live Bitcoin status has not been checked.</p>
@@ -21,6 +22,49 @@ No model loaded. No external requests.</pre><div class="actions"><button id="boo
 <a class="button" rel="noreferrer" href="https://huggingface.co/SolanaOS/lean-prover-7b-GGUF/blob/1aa5f96d150e5d4aaa4cea633fe8bb79a14c1526/prover-q4_k_m.gguf">Pinned model on Hugging Face ↗</a>
 </div>
 <details><summary>Show verified model and runtime recipe</summary><pre id="recipe-json">No verified recipe to display yet.</pre></details>
+</div></section>
+<section id="distribution" class="terminal"><div class="terminal-head"><span><i></i> BitSOLvm / distribution</span><span class="status">ONCHAIN AI MAGNETS</span></div><div class="terminal-body">
+<h2>Don’t trust the download. Verify it.</h2>
+<p>ONCHAIN AI MAGNETS is a decentralized catalog for AI model weights. Every entry is a hybrid BitTorrent v1+v2 magnet pinned to a SHA-256 and an exact Hugging Face revision. “Bytes verified” and “anchored on-chain” are separate statuses: a matching hash proves the bytes are the pinned bytes — not that a model is safe or licensed.</p>
+<div class="recovery-grid">
+<article class="recovery-card">
+<p class="lab-step">01 / CATALOG</p>
+<h3>Lean Prover 7B · Q4_K_M</h3>
+<dl class="recipe-pins"><dt>File</dt><dd>prover-q4_k_m.gguf</dd><dt>Size</dt><dd>4,223,361,792 bytes · 4.22 GB</dd><dt>SHA-256</dt><dd><code>99f71158acc10aa5ada8b6fd66773a93703c901d9fdda92436ec9e20c3bda7ba</code></dd><dt>Infohash (v1)</dt><dd><code>fa98ff5b2550569881e68264f41dd3bf5678fa9f</code></dd><dt>License</dt><dd>MIT</dd></dl>
+<p class="note">The mainnet recipe model above, distributed as a torrent — same repo, revision and SHA-256 as the recipe pin.</p>
+<div class="actions"><a class="button" href="magnet:?xt=urn:btih:fa98ff5b2550569881e68264f41dd3bf5678fa9f&amp;xt=urn:btmh:12200e1176e12329249db596c6e99a8d1a16f69d1fa1d0ffcbf6ba19ca551bc739bd&amp;dn=prover-q4_k_m.gguf&amp;xl=4223361792&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;ws=https%3A%2F%2Fhuggingface.co%2FSolanaOS%2Flean-prover-7b-GGUF%2Fresolve%2F1aa5f96d150e5d4aaa4cea633fe8bb79a14c1526%2Fprover-q4_k_m.gguf">Magnet ↗</a></div>
+</article>
+<article class="recovery-card">
+<p class="lab-step">02 / CATALOG</p>
+<h3>Lean Prover 7B · Q8_0</h3>
+<dl class="recipe-pins"><dt>File</dt><dd>prover-q8_0.gguf</dd><dt>Size</dt><dd>7,346,987,776 bytes · 7.35 GB</dd><dt>SHA-256</dt><dd><code>e7b531ed3bd4819feafaec728211a1608f14b5c45b654e3eff1e6eeb6793c8c6</code></dd><dt>Infohash (v1)</dt><dd><code>e98ff1f98fb587f8d27cf327744c805d07f70bbb</code></dd><dt>License</dt><dd>MIT</dd></dl>
+<p class="note">The Q8_0 quantization of the same prover, from the same pinned Hugging Face revision.</p>
+<div class="actions"><a class="button" href="magnet:?xt=urn:btih:e98ff1f98fb587f8d27cf327744c805d07f70bbb&amp;xt=urn:btmh:1220c954d7066e64ded21f31541a3efb8b3aae429d880263eb30b648662f9cc4077d&amp;dn=prover-q8_0.gguf&amp;xl=7346987776&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;ws=https%3A%2F%2Fhuggingface.co%2FSolanaOS%2Flean-prover-7b-GGUF%2Fresolve%2F1aa5f96d150e5d4aaa4cea633fe8bb79a14c1526%2Fprover-q8_0.gguf">Magnet ↗</a></div>
+</article>
+<article class="recovery-card">
+<p class="lab-step">03 / CATALOG</p>
+<h3>Hauhau Qwen3.6 35B-A3B · IQ2_M</h3>
+<dl class="recipe-pins"><dt>File</dt><dd>Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf</dd><dt>Size</dt><dd>11,659,235,456 bytes · 11.66 GB</dd><dt>SHA-256</dt><dd><code>ba3a1d47a604f17ef74d913f9a9d9a2b456acc6925e7b168bfa2e6527246011c</code></dd><dt>Infohash (v1)</dt><dd><code>387f8bddfc3bf4f7e68b484ba0299c391c0a26ee</code></dd><dt>License</dt><dd>MIT</dd></dl>
+<p class="note">Catalog license is the Hugging Face repo tag; base model terms apply.</p>
+<div class="actions"><a class="button" href="magnet:?xt=urn:btih:387f8bddfc3bf4f7e68b484ba0299c391c0a26ee&amp;xt=urn:btmh:1220fda19532ef8b2d29a7ce4d40474c82eadaecdd5e3abe3724b1becab1c06414a0&amp;dn=Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf&amp;xl=11659235456&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;ws=https%3A%2F%2Fhuggingface.co%2Fordlibrary%2Fhauhau-qwen36-uncensored%2Fresolve%2F007d4f0ccbea6236d954d0079fa7c7ea03e5f111%2FQwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf">Magnet ↗</a></div>
+</article>
+<article class="recovery-card">
+<p class="lab-step">04 / CATALOG</p>
+<h3>TinyLlama stories260K</h3>
+<dl class="recipe-pins"><dt>File</dt><dd>stories260K.gguf</dd><dt>Size</dt><dd>1,185,376 bytes · 1.19 MB</dd><dt>SHA-256</dt><dd><code>047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b</code></dd><dt>Infohash (v1)</dt><dd><code>42a9d1f2349febce91835920fc31f3a8192ad2cd</code></dd><dt>License</dt><dd>Unspecified on Hugging Face</dd></dl>
+<p class="note">The BitSOLvm on-chain demo weights — and the file from the 2026-12-17 DHT proof below.</p>
+<div class="actions"><a class="button" href="magnet:?xt=urn:btih:42a9d1f2349febce91835920fc31f3a8192ad2cd&amp;xt=urn:btmh:1220ec7033bda70085a7fc302a84e746cfa17b30d02c41bbc187a9eea4bd0cd7d7d0&amp;dn=stories260K.gguf&amp;xl=1185376&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;ws=https%3A%2F%2Fhuggingface.co%2Fggml-org%2Ftiny-llamas%2Fresolve%2F99dd1a73db5a37100bd4ae633f4cfce6560e1567%2Fstories260K.gguf">Magnet ↗</a></div>
+</article>
+</div>
+<h3>BitSOLtorrent — the always-on seeder</h3>
+<p>BitSOLtorrent fetches each catalog model from its Hugging Face web seed, verifies the downloaded bytes against the pinned SHA-256, and seeds the verified file. It serves the catalog only: arbitrary magnets are rejected.</p>
+<h3>Trackerless by default</h3>
+<p>clawd-torrent, the client underneath, discovers peers without trackers — mainline DHT (BEP 5) with peer exchange (BEP 11), merged in onchainai-magnets PR #54. Live proof, 2026-12-17: a hash-only magnet for stories260K.gguf — no trackers and no web seeds in the magnet — found a peer through the public DHT alone; the lookup reached 191 nodes.</p>
+<div class="actions">
+<a class="button primary" href="https://magnets.lean.trading/#catalog">Open the catalog ↗</a>
+<a class="button" href="https://bitsoltorrent.fly.dev">BitSOLtorrent ↗</a>
+<a class="button" href="api/v1/distribution.json" download>Download catalog JSON</a>
+</div>
 </div></section>
 <section id="code-in" class="terminal code-in" aria-labelledby="code-in-title">
 <div class="terminal-head"><span>BitSOLvm / recovery studio</span><span class="status state-preview">SOLANA MAINNET · RESEARCH</span></div>

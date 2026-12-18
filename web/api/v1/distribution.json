@@ -1,0 +1,68 @@
+{
+  "schema": "bitsolvm/distribution-catalog/v1",
+  "sourceEvidence": "pinned snapshot of the live ONCHAIN AI MAGNETS catalog (https://bitsoltorrent.fly.dev/api/catalog), fetched 2026-12-17; hashes are the catalog pins, not a rehash by this site",
+  "seeder": "https://bitsoltorrent.fly.dev",
+  "catalog": "https://magnets.lean.trading/#catalog",
+  "models": [
+    {
+      "name": "prover-q4_k_m.gguf",
+      "bytes": 4223361792,
+      "sha256": "99f71158acc10aa5ada8b6fd66773a93703c901d9fdda92436ec9e20c3bda7ba",
+      "btih": "fa98ff5b2550569881e68264f41dd3bf5678fa9f",
+      "btmh": "0e1176e12329249db596c6e99a8d1a16f69d1fa1d0ffcbf6ba19ca551bc739bd",
+      "license": "mit",
+      "source": {
+        "kind": "huggingface",
+        "repo": "SolanaOS/lean-prover-7b-GGUF",
+        "revision": "1aa5f96d150e5d4aaa4cea633fe8bb79a14c1526",
+        "file": "prover-q4_k_m.gguf"
+      },
+      "magnet": "magnet:?xt=urn:btih:fa98ff5b2550569881e68264f41dd3bf5678fa9f&xt=urn:btmh:12200e1176e12329249db596c6e99a8d1a16f69d1fa1d0ffcbf6ba19ca551bc739bd&dn=prover-q4_k_m.gguf&xl=4223361792&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&ws=https%3A%2F%2Fhuggingface.co%2FSolanaOS%2Flean-prover-7b-GGUF%2Fresolve%2F1aa5f96d150e5d4aaa4cea633fe8bb79a14c1526%2Fprover-q4_k_m.gguf"
+    },
+    {
+      "name": "prover-q8_0.gguf",
+      "bytes": 7346987776,
+      "sha256": "e7b531ed3bd4819feafaec728211a1608f14b5c45b654e3eff1e6eeb6793c8c6",
+      "btih": "e98ff1f98fb587f8d27cf327744c805d07f70bbb",
+      "btmh": "c954d7066e64ded21f31541a3efb8b3aae429d880263eb30b648662f9cc4077d",
+      "license": "mit",
+      "source": {
+        "kind": "huggingface",
+        "repo": "SolanaOS/lean-prover-7b-GGUF",
+        "revision": "1aa5f96d150e5d4aaa4cea633fe8bb79a14c1526",
+        "file": "prover-q8_0.gguf"
+      },
+      "magnet": "magnet:?xt=urn:btih:e98ff1f98fb587f8d27cf327744c805d07f70bbb&xt=urn:btmh:1220c954d7066e64ded21f31541a3efb8b3aae429d880263eb30b648662f9cc4077d&dn=prover-q8_0.gguf&xl=7346987776&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&ws=https%3A%2F%2Fhuggingface.co%2FSolanaOS%2Flean-prover-7b-GGUF%2Fresolve%2F1aa5f96d150e5d4aaa4cea633fe8bb79a14c1526%2Fprover-q8_0.gguf"
+    },
+    {
+      "name": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf",
+      "bytes": 11659235456,
+      "sha256": "ba3a1d47a604f17ef74d913f9a9d9a2b456acc6925e7b168bfa2e6527246011c",
+      "btih": "387f8bddfc3bf4f7e68b484ba0299c391c0a26ee",
+      "btmh": "fda19532ef8b2d29a7ce4d40474c82eadaecdd5e3abe3724b1becab1c06414a0",
+      "license": "mit",
+      "source": {
+        "kind": "huggingface",
+        "repo": "ordlibrary/hauhau-qwen36-uncensored",
+        "revision": "007d4f0ccbea6236d954d0079fa7c7ea03e5f111",
+        "file": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf"
+      },
+      "magnet": "magnet:?xt=urn:btih:387f8bddfc3bf4f7e68b484ba0299c391c0a26ee&xt=urn:btmh:1220fda19532ef8b2d29a7ce4d40474c82eadaecdd5e3abe3724b1becab1c06414a0&dn=Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf&xl=11659235456&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&ws=https%3A%2F%2Fhuggingface.co%2Fordlibrary%2Fhauhau-qwen36-uncensored%2Fresolve%2F007d4f0ccbea6236d954d0079fa7c7ea03e5f111%2FQwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf"
+    },
+    {
+      "name": "stories260K.gguf",
+      "bytes": 1185376,
+      "sha256": "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b",
+      "btih": "42a9d1f2349febce91835920fc31f3a8192ad2cd",
+      "btmh": "ec7033bda70085a7fc302a84e746cfa17b30d02c41bbc187a9eea4bd0cd7d7d0",
+      "license": null,
+      "source": {
+        "kind": "huggingface",
+        "repo": "ggml-org/tiny-llamas",
+        "revision": "99dd1a73db5a37100bd4ae633f4cfce6560e1567",
+        "file": "stories260K.gguf"
+      },
+      "magnet": "magnet:?xt=urn:btih:42a9d1f2349febce91835920fc31f3a8192ad2cd&xt=urn:btmh:1220ec7033bda70085a7fc302a84e746cfa17b30d02c41bbc187a9eea4bd0cd7d7d0&dn=stories260K.gguf&xl=1185376&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&ws=https%3A%2F%2Fhuggingface.co%2Fggml-org%2Ftiny-llamas%2Fresolve%2F99dd1a73db5a37100bd4ae633f4cfce6560e1567%2Fstories260K.gguf"
+    }
+  ]
+}
