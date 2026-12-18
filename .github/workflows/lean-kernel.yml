@@ -1,0 +1,39 @@
+name: Lean kernel gate
+on:
+  push:
+    paths:
+      - 'formal/**'
+      - 'runtime/lean-kernel-gate*'
+      - 'lean-toolchain'
+      - '.github/workflows/lean-kernel.yml'
+  pull_request:
+    paths:
+      - 'formal/**'
+      - 'runtime/lean-kernel-gate*'
+      - 'lean-toolchain'
+      - '.github/workflows/lean-kernel.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          test: false
+          build: false
+      - name: Confirm the pinned toolchain
+        run: |
+          lean --version
+          grep -qx 'leanprover/lean4:v4.36.0' lean-toolchain
+      - name: Run the Lean kernel on the subject (axiom audit)
+        run: |
+          lean formal/ModelRegistry.lean > axioms-output.txt 2>&1
+          cat axioms-output.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Evaluate the kernel gate
+        run: node runtime/lean-kernel-gate.mjs formal/ModelRegistry.lean --theorems first_write_binds_exact_record,duplicate_rejected,wrong_key_rejected,unrelated_key_unchanged --axioms-output axioms-output.txt
