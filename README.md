@@ -51,7 +51,8 @@ The packer writes local binary chunks and a manifest template with null IDs. No 
 - [Signet acceptance plan](docs/SIGNET.md).
 - Recursive manifests with bounded traversal: implemented, see [docs](docs/RECURSIVE-MANIFESTS.md).
 - Local terminal (offline, read-only, sandboxed): implemented, see [docs](docs/LOCAL-TERMINAL.md).
-- Future: isolated Lean kernel verification and AXIOM/HADES receipts.
+- Isolated Lean kernel verification gate: implemented, see [docs](docs/LEAN-KERNEL-GATE.md). A gate receipt is not AXIOM/HADES certification.
+- Future: AXIOM/HADES receipts.
 
 No model weights, private dataset, credentials, or certified proof results are distributed here. No license for third-party weights is implied.
 
