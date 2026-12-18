@@ -27,6 +27,11 @@ test('bounded source uses exact endpoint and rejects oversized data',async()=>{
   assert.equal(f.state,'unconfirmed');
   await assert.rejects(readHauhauReveal(async()=>new Response('x'.repeat(16385))),/exceeds limit/);
 });
+test('registry page states the proposed Solana contract is not deployed',async()=>{
+  const page=await readFile(new URL('./registry/index.html',import.meta.url),'utf8');
+  assert.ok(page.includes('is not deployed'));
+  assert.ok(page.includes('REGISTRY-GENESIS.md'));
+});
 test('both catalog payload digests reproduce and no Solana record is claimed',async()=>{
   const root=new URL('./api/v1/',import.meta.url);
   const {models}=JSON.parse(await readFile(new URL('model-registry.json',root),'utf8'));
