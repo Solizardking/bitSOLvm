@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>BitSOLvm | CLAWD research</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script><script type="module" src="code-in-ui.mjs"></script></head>
-<body><header><a class="wordmark" href="./">Bit<span>SOL</span>vm <small>BY CLAWD</small></a><nav aria-label="Main"><a href="#terminal">Terminal</a><a href="#mainnet-recipe">Bitcoin recipe</a><a href="#distribution">Distribution</a><a href="#code-in">Solana Code-In</a><a href="#architecture">Architecture</a><a href="https://github.com/Solizardking/bitSOLvm">GitHub ↗</a></nav><span class="status">RESEARCH PREVIEW</span></header>
+<body><header><a class="wordmark" href="./">Bit<span>SOL</span>vm <small>BY CLAWD</small></a><nav aria-label="Main"><a href="#terminal">Terminal</a><a href="#mainnet-recipe">Bitcoin recipe</a><a href="#distribution">Distribution</a><a href="#leanqwen-receipt">Devnet receipt</a><a href="#code-in">Solana Code-In</a><a href="#architecture">Architecture</a><a href="https://github.com/Solizardking/bitSOLvm">GitHub ↗</a></nav><span class="status">RESEARCH PREVIEW</span></header>
 <main><section class="hero"><div class="intro"><p class="eyebrow">₿ BITCOIN × SOLANA × LEAN 4</p><h1>Inscribed.<br><span class="gradient">Reconstructed.</span><br>Verified.</h1><p>Verify the 408-byte Bitcoin recipe for the Lean Prover 7B. The recipe pins the exact model and runtime; the weights stay on Hugging Face.</p><div class="actions"><a class="button primary" href="#mainnet-recipe">Inspect Bitcoin recipe</a><a class="button" href="#code-in">Explore Solana readback</a></div><p class="note">Read-only Bitcoin and Solana evidence · No hosted inference or proof execution.</p></div><figure class="mascot"><img src="cup.svg" alt="BitSOLvm branded double cup, purple liquid, and a Bitcoin coin" width="420" height="440"><figcaption>DOUBLE CUP · INSCRIBE / PROVE</figcaption></figure></section>
 <section id="terminal" class="terminal"><div class="terminal-head"><span><i></i> BitSOLvm / cold boot</span><span class="status">SYNTHETIC FIXTURE</span></div><div class="terminal-body"><p>Run a real browser-side SHA-256 check over four deterministic, synthetic GGUF-shaped chunks. This is not an AI model or a blockchain retrieval.</p><div class="meters" aria-label="Transport stages"><span>01 / Prepare</span><span>02 / Hash chunks</span><span>03 / Reassemble</span><span>04 / Verify</span></div><progress id="progress" max="4" value="0" aria-label="Verified chunks"></progress><pre id="log" role="log" aria-live="polite">bitsolvm@local:~$ ready
 No model loaded. No external requests.</pre><div class="actions"><button id="boot" class="primary">Run cold boot</button><button id="reset" type="button">Reset</button><button id="copy" type="button" disabled>Copy receipt</button></div><p id="result" role="status" class="note">Awaiting local rehearsal.</p><p class="note">Looking for the real reveal? <a href="#mainnet-recipe">Open the Bitcoin recipe ↓</a></p></div></section>
@@ -65,6 +65,24 @@ No model loaded. No external requests.</pre><div class="actions"><button id="boo
 <a class="button" href="https://bitsoltorrent.fly.dev">BitSOLtorrent ↗</a>
 <a class="button" href="api/v1/distribution.json" download>Download catalog JSON</a>
 </div>
+</div></section>
+<section id="leanqwen-receipt" class="terminal"><div class="terminal-head"><span><i></i> BitSOLvm / model receipt</span><span class="status">SOLANA DEVNET</span></div><div class="terminal-body">
+<h2>One model. One receipt. Devnet only.</h2>
+<p>A first-party model registered on Solana devnet, with the artifact bytes pinned by SHA-256. The statuses below are kept separate on purpose: the hash match covers the bytes, the registry entry is devnet evidence, and no Bitcoin anchor exists for this model. The Bitcoin recipe above anchors the Lean Prover 7B — not this model.</p>
+<div class="recovery-grid">
+<article class="recovery-card">
+<p class="lab-step">MODEL RECEIPT · clawd.model-receipt.v1</p>
+<h3>CLAWD LeanQwen 1.5B</h3>
+<p>Research checkpoint for drafting Lean 4 proofs. Q4_K_M GGUF, about 935 MiB. Run locally and check all generated proofs with Lean.</p>
+<dl class="recipe-pins"><dt>File</dt><dd>clawd-leanqwen-1.5b.Q4_K_M.gguf</dd><dt>Size</dt><dd>986,047,936 bytes · 0.99 GB</dd><dt>SHA-256</dt><dd><code>388aff93c61b420f914bcb492a4d8247611d5d3a898bd85889dbea9dc50771f4</code></dd><dt>Source</dt><dd>SolanaOS/CLAWD-LeanQwen-1.5B-GGUF · pinned revision <code>4e82093a144f7068711e53336a5a1139f2f6151c</code></dd><dt>License</dt><dd>Apache-2.0, as declared on the model card — a declaration, not an audit</dd><dt>Registry account</dt><dd><code>8a3V93JAbYLBQHs3HTZfGWmNwzYasMTuZYFKipb7nFBt</code></dd><dt>Program</dt><dd><code>pxSmUiBpZa6X3sERm8wuseG7F8zEB5j8TcLbmRZweuM</code> · register_model_v2</dd><dt>Finalized slot</dt><dd>534292593 · Solana devnet</dd><dt>Bitcoin</dt><dd>Unsigned payload only — no inscription</dd></dl>
+<p class="note">Artifact bytes: SHA-256 matched the pinned GGUF.</p>
+<p class="note">Solana registry: Finalized on devnet.</p>
+<p class="note">Bitcoin anchor: Pending.</p>
+<p class="note">Torrent: Not verified for this record. Hosted inference: Not verified. Proof verification: Not certified.</p>
+<div class="actions"><a class="button primary" href="https://huggingface.co/SolanaOS/CLAWD-LeanQwen-1.5B-GGUF/resolve/4e82093a144f7068711e53336a5a1139f2f6151c/clawd-leanqwen-1.5b.Q4_K_M.gguf">Download pinned GGUF ↗</a><a class="button" rel="noreferrer" href="https://explorer.solana.com/tx/2aMqadRAigBteZHxsxQwpLcRAhNpgJMj5kg73HKLJvma3bT9XHkoa7Upk7xiqbVv9vwP57hR4GL17qdEWCXFHCmb?cluster=devnet">View devnet transaction ↗</a><a class="button" rel="noreferrer" href="https://explorer.solana.com/address/8a3V93JAbYLBQHs3HTZfGWmNwzYasMTuZYFKipb7nFBt?cluster=devnet">View registry account ↗</a><a class="button" href="api/v1/leanqwen-receipt.json" download>Download receipt JSON</a></div>
+</article>
+</div>
+<p class="note">Solana devnet evidence only — not mainnet. A matching hash proves the bytes are the pinned bytes; it does not certify the model, its proofs, or its license.</p>
 </div></section>
 <section id="code-in" class="terminal code-in" aria-labelledby="code-in-title">
 <div class="terminal-head"><span>BitSOLvm / recovery studio</span><span class="status state-preview">SOLANA MAINNET · RESEARCH</span></div>
